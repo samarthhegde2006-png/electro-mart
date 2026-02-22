@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Your Cart - ElectroMart</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#0f0f0f;
+    color:white;
+}
+
+/* Navbar */
+.navbar{
+    background:#1c1c1c;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    color:#00bcd4;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+.nav-links a:hover{
+    color:#00bcd4;
+}
+
+h1{
+    text-align:center;
+}
+
+.cart-container{
+    max-width:800px;
+    margin:auto;
+}
+
+.cart-item{
+    display:flex;
+    align-items:center;
+    background:#1c1c1c;
+    margin:15px 0;
+    padding:15px;
+    border-radius:10px;
+}
+
+.cart-item img{
+    width:80px;
+    margin-right:20px;
+}
+
+.remove-btn{
+    margin-left:auto;
+    background:red;
+    color:white;
+    border:none;
+    padding:8px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+.total{
+    text-align:right;
+    font-size:20px;
+    margin-top:20px;
+}
+
+/* Payment Button */
+.pay-btn{
+    display:block;
+    margin:20px auto;
+    background:#00e676;
+    color:black;
+    border:none;
+    padding:12px 25px;
+    font-size:18px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.pay-btn:hover{
+    background:#00c853;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">ElectroMart</div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="order.html">Orders</a>
+        <a href="cart1.html">Cart</a>
+        <a href="login.html">Login</a>
+    </div>
+</div>
+
+<h1>Your Shopping Cart</h1>
+
+<div class="cart-container" id="cart-container"></div>
+
+<div class="total" id="total"></div>
+
+<button class="pay-btn" onclick="goToPayment()">
+Proceed to Payment
+</button>
+
+<script>
+
+// load cart
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let container = document.getElementById("cart-container");
+
+let total = 0;
+
+function displayCart(){
+
+container.innerHTML = "";
+
+total = 0;
+
+if(cart.length === 0){
+container.innerHTML = "<h2>Cart is empty</h2>";
+document.getElementById("total").innerText="";
+return;
+}
+
+cart.forEach((item,index)=>{
+
+total += item.price * item.quantity;
+
+container.innerHTML += `
+
+<div class="cart-item">
+
+<img src="${item.image}">
+
+<div>
+<h3>${item.name}</h3>
+<p>Price: ₹${item.price}</p>
+<p>Quantity: ${item.quantity}</p>
+</div>
+
+<button class="remove-btn" onclick="removeItem(${index})">
+Remove
+</button>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("total").innerText =
+"Total: ₹" + total;
+
+}
+
+// remove item
+function removeItem(index){
+
+cart.splice(index,1);
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+displayCart();
+
+}
+
+// go to payment page
+function goToPayment(){
+
+if(cart.length === 0){
+alert("Cart is empty!");
+return;
+}
+
+// save total amount
+localStorage.setItem("totalAmount", total);
+
+// redirect
+window.location.href = "payment.html";
+
+}
+
+displayCart();
+
+</script>
+
+</body>
+</html>

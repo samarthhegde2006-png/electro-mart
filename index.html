@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ElectroMart - Dark Store</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#0f0f0f;
+    color:white;
+}
+
+/* Navbar */
+.navbar{
+    background:#1c1c1c;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    color:#00bcd4;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+.nav-links a:hover{
+    color:#00bcd4;
+}
+
+.search-box input{
+    padding:8px;
+    border-radius:5px;
+    border:none;
+    width:250px;
+}
+
+/* Banner */
+.banner{
+    text-align:center;
+    padding:40px;
+    background:linear-gradient(to right,#111,#222);
+}
+
+.banner h1{
+    font-size:36px;
+}
+
+/* Products */
+.products{
+    padding:30px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#1c1c1c;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 15px #00bcd4;
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:contain;
+}
+
+.price{
+    color:#00e676;
+    font-size:18px;
+    margin:10px 0;
+}
+
+.btn{
+    background:#00bcd4;
+    border:none;
+    padding:8px 15px;
+    border-radius:5px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.btn:hover{
+    background:#0097a7;
+}
+
+footer{
+    background:#1c1c1c;
+    text-align:center;
+    padding:20px;
+    margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">ElectroMart</div>
+
+    <div class="search-box">
+        <input type="text" placeholder="Search electronics...">
+    </div>
+
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="order.html">Orders</a>
+        <a href="cart1.html">Cart (<span id="cart-count">0</span>)</a>
+        <a href="login.html">Login</a>
+    </div>
+</div>
+
+<div class="banner">
+    <h1>Premium Electronics Store</h1>
+    <p>Best Deals on Latest Gadgets</p>
+</div>
+
+<div class="products">
+
+<!-- Phone -->
+<div class="card">
+<img src="https://tse2.mm.bing.net/th/id/OIP.3hAbKBgiOAq254vjOHtcaAHaJQ?rs=1&pid=ImgDetMain&o=7&rm=3">
+<h3>16 Pro Max</h3>
+<p class="price">₹1,49,990</p>
+<button class="btn add-to-cart"
+data-name="16 Pro Max"
+data-price="149990"
+data-image="https://tse2.mm.bing.net/th/id/OIP.3hAbKBgiOAq254vjOHtcaAHaJQ?rs=1&pid=ImgDetMain&o=7&rm=3">
+Add to Cart
+</button>
+</div>
+
+<!-- Laptop -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1698512475067-74ed7c956c8d?q=80&w=687&auto=format&fit=crop">
+<h3>Gaming Laptop</h3>
+<p class="price">₹85,000</p>
+<button class="btn add-to-cart"
+data-name="Gaming Laptop"
+data-price="85000"
+data-image="https://images.unsplash.com/photo-1698512475067-74ed7c956c8d?q=80&w=687&auto=format&fit=crop">
+Add to Cart
+</button>
+</div>
+
+<!-- Smartwatch -->
+<div class="card">
+<img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRsIOfIjIZ8qynw_Gn8I_y7jYjZmuLQ1LuJnNiIM8I7ef5lAITo0oHlYkiwkmAg9PQ3tc8SK3g-1V1QFILPw4xNRCnoA7BEHmsCmI3iy9x1sfYUH5VEZlYXMw">
+<h3>Apple Watch Ultra</h3>
+<p class="price">₹89,900</p>
+<button class="btn add-to-cart"
+data-name="Apple Watch Ultra"
+data-price="89900"
+data-image="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRsIOfIjIZ8qynw_Gn8I_y7jYjZmuLQ1LuJnNiIM8I7ef5lAITo0oHlYkiwkmAg9PQ3tc8SK3g-1V1QFILPw4xNRCnoA7BEHmsCmI3iy9x1sfYUH5VEZlYXMw">
+Add to Cart
+</button>
+</div>
+
+<!-- AC -->
+<div class="card">
+<img src="https://plus.unsplash.com/premium_photo-1679943423706-570c6462f9a4?w=500">
+<h3>1.5 Ton Inverter AC</h3>
+<p class="price">₹39,999</p>
+<button class="btn add-to-cart"
+data-name="Inverter AC"
+data-price="39999"
+data-image="https://plus.unsplash.com/premium_photo-1679943423706-570c6462f9a4?w=500">
+Add to Cart
+</button>
+</div>
+
+<!-- Headphones -->
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQbav6XisGmiHe2OLYlyGYh6P2NxyvMNqyPErAJ4EGZkFsSLU3nYu8R7TfCFFCBVjeLi1iqPxi7tAPp9RTA0TgnzYbvhQLclUE6kx0mOMMp186jLB0TWtLQ">
+<h3>Airpod Max</h3>
+<p class="price">₹49,999</p>
+<button class="btn add-to-cart"
+data-name="Airpod Max"
+data-price="49999"
+data-image="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQbav6XisGmiHe2OLYlyGYh6P2NxyvMNqyPErAJ4EGZkFsSLU3nYu8R7TfCFFCBVjeLi1iqPxi7tAPp9RTA0TgnzYbvhQLclUE6kx0mOMMp186jLB0TWtLQ">
+Add to Cart
+</button>
+</div>
+
+<!-- Camera -->
+<div class="card">
+<img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRJbKV_pNnQQRFmLvTMj5pJp_fIYMnBCalw_OBgkGA-uqmQfv_y9g4vseAAD95iEkqYEhWf1XMSuz3EZLiqvQGyNe-xDqnLa9EuShvAQtpgnBEeXQrA-nQ01Kc">
+<h3>DSLR Camera</h3>
+<p class="price">₹78,000</p>
+<button class="btn add-to-cart"
+data-name="DSLR Camera"
+data-price="78000"
+data-image="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRJbKV_pNnQQRFmLvTMj5pJp_fIYMnBCalw_OBgkGA-uqmQfv_y9g4vseAAD95iEkqYEhWf1XMSuz3EZLiqvQGyNe-xDqnLa9EuShvAQtpgnBEeXQrA-nQ01Kc">
+Add to Cart
+</button>
+</div>
+
+<!-- Gaming Console -->
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRRnTqb5T9AktYTM5y7LvzRm38B-UvQ38UoYMbDCkRlAlyjdnQtJtOa6nf55HatdKrMnv3y72OW3vLtsba6e5-XSH8tcJf6lQ">
+<h3>Gaming Console X</h3>
+<p class="price">₹49,999</p>
+<button class="btn add-to-cart"
+data-name="Gaming Console X"
+data-price="49999"
+data-image="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRRnTqb5T9AktYTM5y7LvzRm38B-UvQ38UoYMbDCkRlAlyjdnQtJtOa6nf55HatdKrMnv3y72OW3vLtsba6e5-XSH8tcJf6lQ">
+Add to Cart
+</button>
+</div>
+
+<!-- Power Bank -->
+<div class="card">
+<img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRFUM3FaJGbm1NxNwuuGYTXmIvsbQS0OKi_3AQsfufa9KQ6pTjT0WLfX5VijNNwUDLAdoVMiGu6VDVgqnhZ7Prw8Gv26BVNO1S9aRNrfSEKJ-cdA8sb-hrklA">
+<h3>20000mAh Power Bank</h3>
+<p class="price">₹1,499</p>
+<button class="btn add-to-cart"
+data-name="20000mAh Power Bank"
+data-price="1499"
+data-image="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRFUM3FaJGbm1NxNwuuGYTXmIvsbQS0OKi_3AQsfufa9KQ6pTjT0WLfX5VijNNwUDLAdoVMiGu6VDVgqnhZ7Prw8Gv26BVNO1S9aRNrfSEKJ-cdA8sb-hrklA">
+Add to Cart
+</button>
+</div>
+
+<!-- Tablet -->
+<div class="card">
+<img src="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRQgCtfc1Y4v6ZehjZumzGbbxRi__F8V69g77uPQ8g36O2PBfuBYlKQFB4r_iuu4EIu-3uTEN5iF6RMM7uv6Ro9KjV-RtxAMA">
+<h3>Ipad</h3>
+<p class="price">₹38,999</p>
+<button class="btn add-to-cart"
+data-name="Ipad"
+data-price="38999"
+data-image="https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRQgCtfc1Y4v6ZehjZumzGbbxRi__F8V69g77uPQ8g36O2PBfuBYlKQFB4r_iuu4EIu-3uTEN5iF6RMM7uv6Ro9KjV-RtxAMA">
+Add to Cart
+</button>
+</div>
+
+<!-- Mechanical Keyboard -->
+<div class="card">
+<img src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTEuoh7HKOllbZeGf8Pud9dmGFN-X-cdBK0HZhpn8yxudaNxIY25xKhe2H7a-ydMi6YSSS3qEqdhZvIO5W7WzTN3fr_qDXNniki1u1d9hg7iVcmcIk-VXDq_w">
+<h3>Mechanical Keyboard</h3>
+<p class="price">₹2,999</p>
+<button class="btn add-to-cart"
+data-name="Mechanical Keyboard"
+data-price="2999"
+data-image="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcTEuoh7HKOllbZeGf8Pud9dmGFN-X-cdBK0HZhpn8yxudaNxIY25xKhe2H7a-ydMi6YSSS3qEqdhZvIO5W7WzTN3fr_qDXNniki1u1d9hg7iVcmcIk-VXDq_w">
+Add to Cart
+</button>
+</div>
+
+<!-- Bluetooth Speakers -->
+<div class="card">
+<img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRTXgHKeAlgpywjSDOmsCLXGT5uHxuJXpU4A6eqmNp_HK_l63F-0auak9SlDfbnWk5xbhf7NODsAYpFTtaM6KvR_5_fFxchzLYL01pW9LaIbczw5_erkc4Wm08">
+<h3>Bluetooth Speakers</h3>
+<p class="price">₹10,499</p>
+<button class="btn add-to-cart"
+data-name="Bluetooth Speakers"
+data-price="10499"
+data-image="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRTXgHKeAlgpywjSDOmsCLXGT5uHxuJXpU4A6eqmNp_HK_l63F-0auak9SlDfbnWk5xbhf7NODsAYpFTtaM6KvR_5_fFxchzLYL01pW9LaIbczw5_erkc4Wm08">
+Add to Cart
+</button>
+</div>
+
+<!-- 65" 4K Smart TV -->
+<div class="card">
+<img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSH4PQ3Q-kLt5Pc7U-1rhQQ_cVMRM7qYz76MVcfakRTxWn2mrKsEvlrDXqRC8jyUqG1oOfSdKSTzwEMRH1fsqcQcm9Gb3NlJOmiwbVz9nihu9ANh4mD9EOB">
+<h3>65" 4K Smart TV</h3>
+<p class="price">₹74,999</p>
+<button class="btn add-to-cart"
+data-name="65" 4K Smart TV"
+data-price="74999"
+data-image="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSH4PQ3Q-kLt5Pc7U-1rhQQ_cVMRM7qYz76MVcfakRTxWn2mrKsEvlrDXqRC8jyUqG1oOfSdKSTzwEMRH1fsqcQcm9Gb3NlJOmiwbVz9nihu9ANh4mD9EOB">
+Add to Cart
+</button>
+</div>
+
+<!-- Fridge -->
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSyZEG168NnVdA2Y2V0qhYPtcOTOUR4fmMYJN33ZDbbKyYySyEiFIGctnOjDf57l5LDVKlBpYVXFCLx4lMLYZk7ivg9lT8YK9K9zQ8Pkx8sDbQtRJC9Mrjjxw">
+<h3>Double Door Fridge</h3>
+<p class="price">₹1,94,499</p>
+<button class="btn add-to-cart"
+data-name="Double Door Fridge"
+data-price="194499"
+data-image="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSyZEG168NnVdA2Y2V0qhYPtcOTOUR4fmMYJN33ZDbbKyYySyEiFIGctnOjDf57l5LDVKlBpYVXFCLx4lMLYZk7ivg9lT8YK9K9zQ8Pkx8sDbQtRJC9Mrjjxw">
+Add to Cart
+</button>
+</div>
+
+<!-- LED Home Cinema Projector -->
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSEQ-qq86CgD2Xfn7T3uOf8dNZ8v1zmk7Zs9x54Aw6CpVpJNUNsdkPuUfrLcsw6NfiwvrOKP_muwUhl_xMwAngmHgyCnPJo">
+<h3>LED Home Cinema Projector</h3>
+<p class="price">₹84,990</p>
+<button class="btn add-to-cart"
+data-name="LED Home Cinema Projector"
+data-price="84990"
+data-image="https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSEQ-qq86CgD2Xfn7T3uOf8dNZ8v1zmk7Zs9x54Aw6CpVpJNUNsdkPuUfrLcsw6NfiwvrOKP_muwUhl_xMwAngmHgyCnPJo">
+Add to Cart
+</button>
+</div>
+
+<!-- Wireless Mouse -->
+<div class="card">
+<img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSqyigeE2FVaBOgxoKr25dZC0AM5XrjI7A29qUsVSdHy4BOM0WvdSKD9p5WlvDNWs0JetcOirl8vAAVGpyPGifCv1A7M-6RrNO1NxeWBPc2dQmxqXr1X3e_qg4">
+<h3>Wireless Mouse</h3>
+<p class="price">₹999</p>
+<button class="btn add-to-cart"
+data-name="Wireless Mouse"
+data-price="999"
+data-image="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSqyigeE2FVaBOgxoKr25dZC0AM5XrjI7A29qUsVSdHy4BOM0WvdSKD9p5WlvDNWs0JetcOirl8vAAVGpyPGifCv1A7M-6RrNO1NxeWBPc2dQmxqXr1X3e_qg4">
+Add to Cart
+</button>
+</div>
+
+<!-- Apple Vision Pro -->
+<div class="card">
+<img src="https://www.livemint.com/lm-img/img/2023/06/12/600x338/Apple_vision_pro_1686547980431_1686547980763.jpg">
+<h3>Apple Vision Pro</h3>
+<p class="price">₹3,85,000</p>
+<button class="btn add-to-cart"
+data-name="Apple Vision Pro"
+data-price="385000"
+data-image="https://www.livemint.com/lm-img/img/2023/06/12/600x338/Apple_vision_pro_1686547980431_1686547980763.jpg">
+Add to Cart
+</button>
+</div>
+
+<!-- Apple Studio Display -->
+<div class="card">
+<img src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/stand-mount-gallery-2-202203?wid=640&hei=528&fmt=p-jpg&qlt=95&.v=Y3k4c0ptVUlncVkyV3k4Q0U0MzlvVndLUkNmcmpkMGVuRmVBV1pITmhFa3JSYXFsTDBVcjVOUTNONWxEUzN6U0tRNjVHZTlIV04vVjZjbEh0Rm5SYzd6LzRXOWVSam9HT2h6OHJyZS8rcDg">
+<h3>Apple Studio Display</h3>
+<p class="price">₹1,89,990</p>
+<button class="btn add-to-cart"
+data-name="Apple Studio Display"
+data-price="189990"
+data-image="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/stand-mount-gallery-2-202203?wid=640&hei=528&fmt=p-jpg&qlt=95&.v=Y3k4c0ptVUlncVkyV3k4Q0U0MzlvVndLUkNmcmpkMGVuRmVBV1pITmhFa3JSYXFsTDBVcjVOUTNONWxEUzN6U0tRNjVHZTlIV04vVjZjbEh0Rm5SYzd6LzRXOWVSam9HT2h6OHJyZS8rcDg">
+Add to Cart
+</button>
+</div>
+
+<!-- Apple Mac Mini -->
+<div class="card">
+<img src="https://5.imimg.com/data5/SELLER/Default/2024/11/465683495/WH/UC/KZ/3116103/new-apple-mac-mini-with-apple-m2-chip.jpg">
+<h3>Apple Mac Mini</h3>
+<p class="price">₹59,990</p>
+<button class="btn add-to-cart"
+data-name="Apple Mac Mini"
+data-price="59990"
+data-image="https://5.imimg.com/data5/SELLER/Default/2024/11/465683495/WH/UC/KZ/3116103/new-apple-mac-mini-with-apple-m2-chip.jpg">
+Add to Cart
+</button>
+</div>
+
+</div>
+
+<footer>
+© 2026 ElectroMart - All Rights Reserved
+</footer>
+
+<script>
+
+// Load cart
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// Update cart count
+function updateCartCount(){
+let total = 0;
+cart.forEach(item => total += item.quantity);
+document.getElementById("cart-count").innerText = total;
+}
+
+// Add to cart
+function addToCart(name, price, image){
+
+let product = cart.find(item => item.name === name);
+
+if(product){
+product.quantity++;
+}else{
+cart.push({
+name:name,
+price:price,
+image:image,
+quantity:1
+});
+}
+
+localStorage.setItem("cart", JSON.stringify(cart));
+
+updateCartCount();
+
+alert(name + " added to cart!");
+
+}
+
+// Button click events
+document.querySelectorAll(".add-to-cart").forEach(button=>{
+
+button.addEventListener("click", function(){
+
+let name = this.dataset.name;
+let price = parseFloat(this.dataset.price);
+let image = this.dataset.image;
+
+addToCart(name, price, image);
+
+});
+
+});
+
+// Load count on page start
+updateCartCount();
+
+</script>
+
+</body>
+</html>

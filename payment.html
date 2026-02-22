@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - ElectroMart</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#0f0f0f;
+color:white;
+}
+
+/* Navbar */
+.navbar{
+background:#1c1c1c;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:24px;
+font-weight:bold;
+color:#00bcd4;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+}
+
+.nav-links a:hover{
+color:#00bcd4;
+}
+
+/* Categories */
+.categories{
+background:#141414;
+padding:10px 40px;
+}
+
+.categories a{
+margin-right:20px;
+text-decoration:none;
+color:#ccc;
+}
+
+.categories a:hover{
+color:#00bcd4;
+}
+
+/* Container */
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+/* Sections */
+.section{
+background:#1c1c1c;
+padding:20px;
+margin-bottom:20px;
+border-radius:10px;
+}
+
+.section h2{
+color:#00bcd4;
+}
+
+input, select{
+width:100%;
+padding:10px;
+margin:8px 0;
+border:none;
+border-radius:5px;
+}
+
+.row{
+display:flex;
+gap:10px;
+}
+
+.row input{
+flex:1;
+}
+
+.total{
+font-size:22px;
+text-align:right;
+color:#00e676;
+}
+
+/* Button */
+.pay-btn{
+width:100%;
+padding:15px;
+background:#00e676;
+border:none;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+border-radius:8px;
+margin-top:15px;
+}
+
+.pay-btn:hover{
+background:#00c853;
+}
+
+/* Success */
+.success{
+display:none;
+text-align:center;
+padding:40px;
+background:#1c1c1c;
+border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+
+<div class="logo">ElectroMart</div>
+
+<div class="nav-links">
+
+<a href="index.html">Home</a>
+
+<a href="order.html">Orders</a>
+
+<a href="cart1.html">
+Cart (<span id="cart-count">0</span>)
+</a>
+
+<a href="login.html">Login</a>
+
+</div>
+
+</div>
+
+<!-- Checkout Form -->
+<div class="container" id="checkout">
+
+<!-- Shipping -->
+<div class="section">
+
+<h2>Shipping Details</h2>
+
+<input id="name" placeholder="Full Name">
+
+<input id="phone" placeholder="Phone Number">
+
+<input id="email" placeholder="Email">
+
+<input id="address" placeholder="Full Address">
+
+<div class="row">
+
+<input id="city" placeholder="City">
+
+<input id="pincode" placeholder="Pincode">
+
+</div>
+
+</div>
+
+<!-- Payment -->
+<div class="section">
+
+<h2>Payment Method</h2>
+
+<select id="paymentMethod" onchange="togglePayment()">
+
+<option value="card">Credit / Debit Card</option>
+
+<option value="upi">UPI</option>
+
+<option value="cod">Cash on Delivery</option>
+
+</select>
+
+<div id="cardBox">
+
+<input placeholder="Card Number">
+
+<div class="row">
+
+<input placeholder="Expiry MM/YY">
+
+<input placeholder="CVV">
+
+</div>
+
+<input placeholder="Card Holder Name">
+
+</div>
+
+<div id="upiBox" style="display:none">
+
+<input placeholder="Enter UPI ID">
+
+</div>
+
+</div>
+
+<!-- Summary -->
+<div class="section">
+
+<h2>Order Summary</h2>
+
+<div class="total" id="total"></div>
+
+<button class="pay-btn" onclick="placeOrder()">
+Place Order
+</button>
+
+</div>
+
+</div>
+
+<!-- Success -->
+<div class="container success" id="success">
+
+<h1>Order Placed Successfully!</h1>
+
+<p>Your order has been confirmed.</p>
+
+<button class="pay-btn" onclick="goHome()">
+Continue Shopping
+</button>
+
+</div>
+
+<script>
+
+/* Load cart */
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+/* Cart count */
+let count = 0;
+
+cart.forEach(item => count += item.quantity);
+
+document.getElementById("cart-count").innerText = count;
+
+
+/* Load total */
+let total = localStorage.getItem("totalAmount") || "0";
+
+document.getElementById("total").innerText =
+"Total Amount: ₹" + total;
+
+
+/* Toggle payment */
+function togglePayment(){
+
+let method =
+document.getElementById("paymentMethod").value;
+
+document.getElementById("cardBox").style.display =
+method === "card" ? "block" : "none";
+
+document.getElementById("upiBox").style.display =
+method === "upi" ? "block" : "none";
+
+}
+
+
+/* Place order */
+function placeOrder(){
+
+let name =
+document.getElementById("name").value;
+
+let phone =
+document.getElementById("phone").value;
+
+let address =
+document.getElementById("address").value;
+
+let city =
+document.getElementById("city").value;
+
+let pincode =
+document.getElementById("pincode").value;
+
+if(name=="" || phone=="" || address=="" || city=="" || pincode=="")
+{
+
+alert("Please fill all shipping details");
+
+return;
+
+}
+
+/* Clear cart */
+localStorage.removeItem("cart");
+localStorage.removeItem("totalAmount");
+
+/* Show success */
+document.getElementById("checkout").style.display="none";
+
+document.getElementById("success").style.display="block";
+
+}
+
+
+/* Go home */
+function goHome(){
+
+window.location.href="index.html";
+
+}
+
+</script>
+
+</body>
+</html>
